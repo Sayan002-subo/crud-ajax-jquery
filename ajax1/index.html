@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+   
+    <h1>Ajax With php and jquery</h1>
+    <h2>techno</h2>
+
+    <form id="input-form" style="width: 500px;height: 100px;background-color: yellow;">
+       <label >First Name: <input type="text" name="fname" id="fname"></label> <br><br>
+        <label >Last Name: <input type="text" name="lname" id="lname"></label><br><br>
+        <button id="save-btn">Save</button>
+    </form>
+
+    <button id="load-btn" style="width: 300px; height: 70px; background-color: red; margin-left:40% ; cursor: pointer;">Load-Data</button>
+    
+    <div id="load-data"></div>
+
+   <!--  <div id="success-message"></div>
+    <div id="error-message"></div>
+ -->
+    
+
+    
+</table>
+
+
+<div id="modal">
+    <div id="modal-form">
+        <h2>Edit Form</h2>
+        <div id="show-modal-data">
+
+        </div>
+    <div id="close-btn" style="cursor: pointer;">X</div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<script src="./js/jquery-3.7.1.min.js"></script>
+
+<script>
+
+    $(document).ready(function(){
+
+        /* $(document).on("click","#load-btn",function loadTable(){
+
+            $.ajax({
+                url: "ajax-load.php",
+                type: "POST",
+                success: function(data){
+                    $("#load-data").html(data);
+                }
+            });
+        }); */
+
+
+
+
+        //select operation:-
+    function loadTable(){
+
+        $.ajax({
+            url: "ajax-load.php",
+            type: "POST",
+            success: function(data){
+                $("#load-data").html(data);
+            }
+        });
+    }
+    
+    loadTable();
+/* 
+    $(document).on("click","save-btn",function insertData(e){
+        e.preventDefault();
+        var fname = $("#fname").val();
+        var lname = $("#lname").val();
+
+        if ( fname=="" || lname=="" ) {
+            
+            $("#error-message").html("All fields are required.").slideDown();
+            $("$success-message").slideUp();   
+
+
+        } else {
+
+            $.ajax({
+                url: "ajax-insert.php",
+                type: "POST",
+                data: {first_name: fname,last_name: lname},
+                success: function(data){
+                   if (data==1) {
+                    loadTable();
+
+                    $("#success-message").html("Data Inserted Successfully").slideDown();
+                    $("$error-message").slideUp();
+                   } else {
+                    $("#error-message").html("Can't save Record.").slideDown();
+                    $("$success-message").slideUp();
+                   }
+                }
+            });
+            
+        }
+    })
+
+ */
+
+
+ /* $(document).on("click","#save-btn",function(e){
+
+    e.preventDefault();
+    var fname = $("#fname").val();
+    var lname = $("#lname").val();
+
+    $.ajax({
+        url: "ajax-insert.php",
+        type: "POST",
+        data: {first_name: fname,last_name: lname},
+        success: function(data){
+            if (data==1) {
+                loadTable();
+                $("#input-form").trigger("reset");
+                
+
+            } 
+        }
+    });
+
+ });
+
+
+
+*/
+
+//insert operation:-
+$(document).on("click","#save-btn",function(e){
+    e.preventDefault();
+
+    var fname = $("#fname").val();
+    var lname = $("#lname").val();
+
+    $.ajax({
+        url: "ajax-insert.php",
+        type: "POST",
+        data: {first_name: fname, last_name: lname},
+        success: function(data){
+            if(data==1){
+                loadTable();
+                $("#input-form").trigger("reset");
+            }
+        }
+    });
+});
+
+//delete operation:-
+
+    /* $(document).on("click",".delete-btn",function(){
+
+        var did = $(this).data("id");
+        
+
+        if (confirm("Are you Sure ? You want to delete ?")) {
+            $.ajax({
+                url: "ajax-delete.php",
+                type: "POST",
+                data: {id: did},
+                success: function(data){
+                    loadTable();
+                }
+            });
+        } 
+
+    }); */
+
+
+
+    /* $(document).on("click",".delete-btn",function(){
+
+        var did = $(this).data("id");
+
+        if (confirm("Are u sure?")) {
+            $.ajax({
+                url: "ajax-delete.php",
+                type: "POST",
+                data: {id: did},
+                success: function(data){
+                    loadTable();
+                }
+
+            });
+            
+        } 
+
+    }); */
+
+    $(document).on("click",".delete-btn",function(){
+
+        var did = $(this).data("id");
+
+        if (confirm("Arr u sure?")) {
+            $.ajax({
+
+                url: "ajax-delete.php",
+                type: "POST",
+                data: {id: did},
+                success: function(data){
+                    loadTable();
+                }
+            });
+            
+        } 
+
+    });
+
+    //show-modal for edit:-
+    $(document).on("click",".edit-btn",function(){
+
+        var eid = $(this).data("id");
+
+        $.ajax({
+            url: "show-modal.php",
+            type: "POST",
+            data: {id: eid},
+            success: function(data){
+                $("#show-modal-data").html(data);
+            }
+        });
+
+
+        $("#modal").show('slow');
+    });
+
+    $(document).on("click","#close-btn",function(){
+        $("#modal").hide('slow');
+    });
+
+    //update:-
+    $(document).on("click",".save-btn",function(){
+
+       var eid = $(this).data("id");
+       var fname = $("#edit-fname").val();
+       var lname = $("#edit-lname").val();
+
+        $.ajax({
+            url: "ajax-update.php",
+            type: "POST",
+            data: {id: eid,first_name: fname,last_name: lname},
+            success: function(data){
+                if (data==1) {
+                    $("#modal").hide('slow');
+                    loadTable();
+                } else {
+                    alert("Update not successfull");
+                }
+            }
+        });
+    });
+
+    });
+ 
+</script>
+
+
+
+
+
+
+
+</body>
+</html>
